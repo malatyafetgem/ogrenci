@@ -1,5 +1,5 @@
 // sw.js — Öğrenci Bilgileri Service Worker
-const CACHE_VERSION = "obs-cache-v1.0.129";
+const CACHE_VERSION = "obs-cache-v1.0.134";
 const CACHE_NAME = CACHE_VERSION;
 
 const SHELL_URLS = [
@@ -14,6 +14,7 @@ const SHELL_URLS = [
   "./meetings-entry.html",
   "./meetings-list.html",
   "./settings.html",
+  "./kulupler.html",
   "./excel-export.html",
 
   "./app.css",
@@ -93,6 +94,29 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+
+  // Sürümlü dosyalar (?v=...) ve sürümlü Firebase SDK değişmez: önce önbellek, ağ beklenmez.
+  const surumlu = url.origin === self.location.origin && url.searchParams.has("v");
+  const firebaseSdk = url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/");
+  if (surumlu || firebaseSdk) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async cache => {
+        const kayitli = await cache.match(req);
+        if (kayitli) return kayitli;
+        try {
+          // SDK CORS ile istenir ki hatalı yanıt görülebilsin ve önbelleğe alınmasın
+          const res = await fetch(firebaseSdk ? req.url : req);
+          if (res.status === 200) cache.put(req, res.clone());
+          return res;
+        } catch (hata) {
+          const yedek = surumlu ? await cache.match(req, { ignoreSearch: true }) : null;
+          if (yedek) return yedek;
+          throw hata;
+        }
+      })
+    );
+    return;
+  }
 
   if (BYPASS_HOSTS.some(host => url.hostname.includes(host))) {
     return;

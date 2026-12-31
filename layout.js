@@ -36,6 +36,7 @@ const MENU_GRUPLARI = [
       { href: "meetings-list.html", ikon: "bi-chat-square-text", etiket: "Görüşme Listesi" }
     ]
   },
+  { baslik: "Kulüpler", href: "kulupler.html", ikon: "bi-diagram-3", adminOnly: true },
   { baslik: "Ayarlar", href: "settings.html", ikon: "bi-gear", adminOnly: true }
 ];
 
@@ -47,6 +48,7 @@ const MOBIL_ALT_MENU_GRUPLARI = [
   { key: "ogrenciler", baslik: "Öğrenciler", ikon: "bi-people", ogeler: menuGrubuBul("Öğrenciler").ogeler },
   { key: "davranis", baslik: "Davranış", ikon: "bi-bar-chart", ogeler: menuGrubuBul("Davranış").ogeler },
   { key: "gorusmeler", baslik: "Görüşmeler", ikon: "bi-chat-dots", ogeler: menuGrubuBul("Veli Görüşmeleri").ogeler },
+  { key: "kulupler", baslik: "Kulüpler", ikon: "bi-diagram-3", href: "kulupler.html", adminOnly: true },
   { key: "ayarlar", baslik: "Ayarlar", ikon: "bi-gear", href: "settings.html", adminOnly: true }
 ];
 
@@ -557,7 +559,7 @@ function yukleTopbar() {
     <nav class="app-header navbar navbar-expand bg-body">
       <div class="container-fluid">
         <a href="dashboard.html" class="navbar-brand brand-link d-flex align-items-center" aria-label="Ana sayfa" title="Ana sayfa">
-          <span class="brand-logo-mark"><img src="icon-192.png?v=20261021-129" alt="Öğrenci Bilgileri"></span>
+          <span class="brand-logo-mark"><img src="icon-192.png?v=20261231-134" alt="Öğrenci Bilgileri"></span>
           <span class="brand-text">FETGEM</span>
         </a>
         <div class="header-center d-none d-md-flex align-items-center gap-3">

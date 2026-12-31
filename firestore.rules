@@ -160,6 +160,17 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /kulupler/{kulupId} {
+      allow read: if canReadPersonalData();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(["ad", "ogretmen", "yer", "ogrenciler"])
+        && requiredString("ad")
+        && request.resource.data.ogretmen is string
+        && request.resource.data.yer is string
+        && request.resource.data.ogrenciler is list;
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read: if false;
       allow write: if false;

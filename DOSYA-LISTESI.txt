@@ -1,0 +1,30 @@
+ÖĞRENCİ BİLGİLERİ — DOSYA LİSTESİ (Sürüm 1.0.134)
+
+Bu klasörün TAMAMI eksiksiz pakettir. Eski klasörün üzerine çıkarın ya da eski klasörü silip bunu kullanın.
+
+A) ÇALIŞMAK İÇİN ZORUNLU (hepsi aynı klasörde olmalı)
+  Sayfalar (12):
+    index.html, dashboard.html, students-list.html, students-add-edit.html, students-detail.html,
+    behavior-entry.html, behavior-report.html, meetings-entry.html, meetings-list.html,
+    settings.html, excel-export.html, kulupler.html
+  Betikler (13):
+    version.js, firebase-imports.js, firebase-config.js, utils.js, school-settings.js,
+    autocomplete.js, avatar.js, students.js, auth.js, layout.js, class-promotion.js,
+    datatable-fallback.js, pwa.js
+  Stil (1):  app.css
+  Uygulama/PWA (2): manifest.webmanifest, sw.js
+  Görseller (6): icon-192.png, icon-512.png, apple-touch-icon-180.png,
+                 favicon-32.png, favicon-16.png, favicon.ico
+
+B) SADECE YAYINLAMA / GELİŞTİRME İÇİN (tarayıcıda çalışmak için gerekmez, ama SİLMEYİN)
+  firestore.rules   -> Firebase'e güvenlik kurallarını yüklerken kullanılır (1.0.130'da değişti; bu sürümde değişmedi)
+  firebase.json     -> Firebase Hosting / kural yayını ayarı
+  bump-version.mjs  -> sürüm arttırma aracı
+  check-encoding.mjs-> Türkçe karakter bozulma kontrolü
+  .gitignore        -> yalnızca git kullanıyorsanız (gizli dosya)
+
+C) SİLİNMELİ (artık kullanılmıyor — klasörünüzde varsa silin)
+  icon-brand-192.png
+  attendance-entry.html, attendance-report.html, phone-list.html, class-promotion.html
+  file-redirect.js, ogrenci-bilgileri-baslat.cmd, surumu-guncelle.cmd, package.json
+  *.test.mjs  (tüm test dosyaları)
