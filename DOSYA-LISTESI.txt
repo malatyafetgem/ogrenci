@@ -1,4 +1,4 @@
-ÖĞRENCİ BİLGİLERİ — DOSYA LİSTESİ (Sürüm 1.0.134)
+ÖĞRENCİ BİLGİLERİ — DOSYA LİSTESİ (Sürüm 1.0.135)
 
 Bu klasörün TAMAMI eksiksiz pakettir. Eski klasörün üzerine çıkarın ya da eski klasörü silip bunu kullanın.
 

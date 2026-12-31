@@ -1,7 +1,7 @@
 (function () {
 "use strict";
 const OBS = window.OBS = window.OBS || {};
-const APP_VERSION = "1.0.134";
+const APP_VERSION = "1.0.135";
 const APP_UPDATED_AT = "31.12.2026";
 Object.assign(OBS, { APP_VERSION, APP_UPDATED_AT });
 })();

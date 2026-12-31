@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231-134">
+  <link rel="manifest" href="manifest.webmanifest?v=20261231-135">
   <meta name="theme-color" content="#D9542B">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Öğrenci Bilgileri">
-  <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=20261231-134">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261231-134">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261231-134">
-  <link rel="shortcut icon" href="favicon.ico?v=20261231-134">
-  <script src="pwa.js?v=20261231-134"></script>
+  <link rel="apple-touch-icon" href="apple-touch-icon-180.png?v=20261231-135">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261231-135">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261231-135">
+  <link rel="shortcut icon" href="favicon.ico?v=20261231-135">
+  <script src="pwa.js?v=20261231-135"></script>
   <title>Kulüpler</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta2/dist/css/adminlte.min.css"
           integrity="sha384-9NjeuSnOx7U3Syj2WHHA8CjNMipUXl8AeHlvaLeK0j45IonjPwvvcsbC99v7+VVi"
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
           integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt"
           crossorigin="anonymous">
-  <link rel="stylesheet" href="app.css?v=20261231-134">
+  <link rel="stylesheet" href="app.css?v=20261231-135">
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
 <div class="app-wrapper">
@@ -36,14 +36,23 @@
   <main class="app-main">
     <div class="app-content-header"><div class="container-fluid"><h3 class="mb-0">Kulüpler</h3></div></div>
     <div class="app-content"><div class="container-fluid">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <select id="sec" class="form-select w-auto flex-grow-1" aria-label="Kulüp seç"></select>
+        <button id="yeni" class="btn btn-outline-primary"><i class="bi bi-plus-lg me-1"></i>Yeni kulüp</button>
+      </div>
+      <div id="genel">
+        <div id="kutular" class="row g-2 mb-3"></div>
+        <div id="cakisma" class="alert alert-danger d-none"></div>
+        <div class="card mb-3"><div class="card-header fw-semibold">Kulüplere göre öğrenci sayısı</div><div id="dagilim" class="list-group list-group-flush"></div></div>
+        <div id="kulupsuz-kart" class="card mb-3 border-warning"><div class="card-header fw-semibold">Kulübü olmayan öğrenciler</div><div id="kulupsuz" class="list-group list-group-flush"></div></div>
+      </div>
+      <div id="detay" class="d-none">
       <div class="card mb-3"><div class="card-body row g-2">
-        <div class="col-md-4"><label class="form-label" for="sec">Kulüp seç</label><select id="sec" class="form-select"></select></div>
-        <div class="col-md-3"><label class="form-label" for="ad">Kulüp adı</label><input id="ad" class="form-control"></div>
-        <div class="col-md-3"><label class="form-label" for="ogretmen">Kulüp öğretmeni</label><input id="ogretmen" class="form-control"></div>
-        <div class="col-md-2"><label class="form-label" for="yer">Yer</label><input id="yer" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label" for="ad">Kulüp adı</label><input id="ad" class="form-control"></div>
+        <div class="col-md-5"><label class="form-label" for="ogretmen">Kulüp öğretmeni</label><input id="ogretmen" class="form-control"></div>
+        <div class="col-md-3"><label class="form-label" for="yer">Yer</label><input id="yer" class="form-control"></div>
         <div class="col-12 d-flex flex-wrap gap-2">
           <button id="kaydet" class="btn btn-primary">Kaydet</button>
-          <button id="yeni" class="btn btn-outline-secondary">Yeni kulüp</button>
           <button id="sil" class="btn btn-outline-danger">Kulübü sil</button>
         </div>
       </div></div>
@@ -52,6 +61,7 @@
         <p id="durum" class="text-muted mb-2"></p>
         <div class="table-responsive"><table class="table table-sm table-hover mb-0"><thead><tr><th>Sıra</th><th>Okul No</th><th>Ad Soyad</th><th>Sınıf</th><th></th></tr></thead><tbody id="uyeler"></tbody></table></div>
       </div></div>
+      </div>
       <div class="card mb-3"><div class="card-body">
         <div class="d-flex flex-wrap gap-2 mb-3">
           <button class="btn btn-outline-secondary" data-cikti="yazdir-kulup">Kulüplere göre yazdır</button>
@@ -96,7 +106,7 @@
 // Yerel betikleri tek tek ve hata olursa yeniden deneyerek yükler (zayıf yerel sunucularda kopan isteklere karşı).
 window.__yuklenemeyenler = [];
 window.OBSHazir = (function () {
-  var liste = ["version.js?v=20261231-134", "firebase-imports.js?v=20261231-134", "firebase-config.js?v=20261231-134", "utils.js?v=20261231-134", "school-settings.js?v=20261231-134", "autocomplete.js?v=20261231-134", "students.js?v=20261231-134", "auth.js?v=20261231-134", "layout.js?v=20261231-134"];
+  var liste = ["version.js?v=20261231-135", "firebase-imports.js?v=20261231-135", "firebase-config.js?v=20261231-135", "utils.js?v=20261231-135", "school-settings.js?v=20261231-135", "autocomplete.js?v=20261231-135", "students.js?v=20261231-135", "auth.js?v=20261231-135", "layout.js?v=20261231-135"];
   var bekleyen = [], bitti = false;
   function yukle(i, deneme) {
     if (i >= liste.length) { bitti = true; bekleyen.forEach(function (f) { f(); }); return; }
@@ -131,22 +141,41 @@ async function yaz(liste) {
 }
 function ciz() {
   kulupler.sort((a, b) => tr(a.ad, b.ad));
-  $("sec").innerHTML = kulupler.map(k => `<option value="${e(k.id)}">${e(k.ad)}</option>`).join("");
-  const k = kulupler.find(x => x.id === secili) || kulupler[0];
+  const k = kulupler.find(x => x.id === secili);
   secili = k ? k.id : null;
-  if (k) $("sec").value = k.id;
-  ["ad", "ogretmen", "yer"].forEach(a => $(a).value = k ? k[a] : "");
-  const liste = k ? uyeler(k) : [];
+  $("sec").innerHTML = `<option value="">Genel görünüm (kulüp seçin)</option>` + kulupler.map(x => `<option value="${e(x.id)}">${e(x.ad)}</option>`).join("");
+  $("sec").value = secili || "";
+  $("genel").classList.toggle("d-none", !!k);
+  $("detay").classList.toggle("d-none", !k);
+  if (!k) return genelCiz();
+  ["ad", "ogretmen", "yer"].forEach(a => $(a).value = k[a]);
+  const liste = uyeler(k);
   $("uyeler").innerHTML = liste.map((o, i) => `<tr><td>${i + 1}</td><td>${e(o.numara)}</td><td>${e(o.ad + " " + o.soyad)}</td><td>${e(o.sinif)}</td><td class="text-end"><button class="btn btn-sm btn-outline-danger" data-cikar="${e(o.numara)}">Çıkar</button></td></tr>`).join("");
-  const atanan = new Set(kulupler.flatMap(x => x.ogrenciler));
-  const bos = [...ogrenciler.keys()].filter(id => !atanan.has(id));
-  $("durum").textContent = (k ? `Bu kulüpte ${liste.length} öğrenci var. ` : "Henüz kulüp yok. Excel listesi alın ya da yeni kulüp ekleyin. ")
-    + `Kulübü olmayan: ${bos.length}` + (bos.length && bos.length <= 20 ? ` (${bos.join(", ")})` : "");
+  $("durum").textContent = `Bu kulüpte ${liste.length} öğrenci var.`;
+}
+function genelCiz() {
+  const sayim = new Map();
+  kulupler.forEach(k => k.ogrenciler.forEach(id => { if (ogrenciler.has(id)) sayim.set(id, [...(sayim.get(id) || []), k.ad]); }));
+  const bos = [...ogrenciler.values()].filter(o => !sayim.has(String(o.numara)))
+    .sort((a, b) => compareSinif(a.sinif, b.sinif) || Number(a.numara) - Number(b.numara));
+  $("kutular").innerHTML = [["Toplam öğrenci", ogrenciler.size, ""], ["Kulübü olan", sayim.size, "text-success"], ["Kulübü olmayan", bos.length, bos.length ? "text-danger" : "text-success"], ["Kulüp sayısı", kulupler.length, ""]]
+    .map(([ad, n, renk]) => `<div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body py-2"><div class="text-muted small">${ad}</div><div class="fs-3 fw-bold ${renk}">${n}</div></div></div></div>`).join("");
+  const cift = [...sayim].filter(([, adlar]) => adlar.length > 1);
+  $("cakisma").classList.toggle("d-none", !cift.length);
+  $("cakisma").textContent = "Birden fazla kulüpte görünen öğrenciler: " + cift.map(([id, adlar]) => `${id} (${adlar.join(", ")})`).join("; ") + ". Doğru kulübü seçip öğrenciyi yeniden ekleyin.";
+  const satirlar = kulupler.map(k => ({ k, n: uyeler(k).length })).sort((a, b) => b.n - a.n || tr(a.k.ad, b.k.ad));
+  const enCok = Math.max(1, ...satirlar.map(x => x.n));
+  $("dagilim").innerHTML = satirlar.map(({ k, n }) => `<button type="button" class="list-group-item list-group-item-action" data-kulup="${e(k.id)}"><div class="d-flex justify-content-between gap-2"><span>${e(k.ad)}<small class="text-muted d-block">${e([k.ogretmen, k.yer].filter(Boolean).join(", "))}</small></span><strong>${n}</strong></div><div class="progress mt-1" style="height:6px"><div class="progress-bar" style="width:${n / enCok * 100}%;background:var(--obs-primary)"></div></div></button>`).join("")
+    || `<div class="list-group-item text-muted">Henüz kulüp yok. Aşağıdan Excel listesi alın ya da yeni kulüp ekleyin.</div>`;
+  $("kulupsuz-kart").classList.toggle("d-none", !bos.length || !kulupler.length);
+  const secenek = kulupler.map(k => `<option value="${e(k.id)}">${e(k.ad)}</option>`).join("");
+  $("kulupsuz").innerHTML = bos.slice(0, 50).map(o => `<div class="list-group-item d-flex flex-wrap align-items-center gap-2"><span class="me-auto">${e(o.ad + " " + o.soyad)} <small class="text-muted">${e(o.sinif)}, No: ${e(o.numara)}</small></span><select class="form-select form-select-sm w-auto" aria-label="Kulüp"><option value="">Kulüp seçin</option>${secenek}</select><button class="btn btn-sm btn-primary" data-ata="${e(o.numara)}">Ata</button></div>`).join("")
+    + (bos.length > 50 ? `<div class="list-group-item text-muted">İlk 50 öğrenci gösteriliyor.</div>` : "");
 }
 // Bir öğrenci yalnızca tek kulüpte olur
 function tasi(ids, hedef) {
   kulupler.forEach(k => k.ogrenciler = k.ogrenciler.filter(id => !ids.includes(id)));
-  if (hedef) hedef.ogrenciler.push(...ids);
+  if (hedef) hedef.ogrenciler.push(...new Set(ids));
 }
 const yeniKulup = ad => ({ id: doc(collection(db, "kulupler")).id, ad, ogretmen: "", yer: "", ogrenciler: [] });
 
@@ -313,6 +342,17 @@ requireAdmin(async () => {
   layoutYukle();
   await dene(yukle)();
   $("sec").onchange = () => { secili = $("sec").value; ciz(); };
+  $("dagilim").onclick = ev => {
+    const satir = ev.target.closest("[data-kulup]");
+    if (satir) { secili = satir.dataset.kulup; ciz(); }
+  };
+  $("kulupsuz").onclick = dene(async ev => {
+    const no = ev.target.dataset.ata;
+    if (!no) return;
+    const hedef = kulupler.find(k => k.id === ev.target.previousElementSibling.value);
+    if (!hedef) return toast("Önce kulüp seçin.");
+    tasi([no], hedef); await yaz(kulupler); ciz(); toast("Öğrenci eklendi.");
+  });
   $("kaydet").onclick = dene(async () => {
     const k = kulupler.find(x => x.id === secili), ad = $("ad").value.trim();
     if (!k || !ad) return toast("Kulüp adı boş olamaz.");
@@ -331,7 +371,7 @@ requireAdmin(async () => {
   });
   $("ekle").onclick = dene(async () => {
     const no = $("no").value.trim(), k = kulupler.find(x => x.id === secili);
-    if (!k) return toast("Önce bir kulüp ekleyin.");
+    if (!k) return toast("Önce bir kulüp seçin.");
     if (!ogrenciler.has(no)) return toast("Listeden bir öğrenci seçin.");
     gizle();
     tasi([no], k); await yaz(kulupler); $("no").value = ""; ciz(); toast("Öğrenci eklendi.");
